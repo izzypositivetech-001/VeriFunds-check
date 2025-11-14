@@ -53,5 +53,52 @@ export const api = {
       console.error('Health check error:', error);
       return { success: false };
     }
+  },
+
+  recordBlockchain: async (data) => {
+    try {
+      const response = await fetch(`${BASE_URL}/blockchain`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          transactionId: data.transactionId,
+          amount: data.amount,
+          status: data.status
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Blockchain recording failed with status: ${response.status}`);
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Blockchain recording error:', error);
+      throw error;
+    }
+  },
+
+  getBlockchainData: async (transactionId) => {
+    try {
+      const response = await fetch(`${BASE_URL}/blockchain?transactionId=${transactionId}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        console.warn('Blockchain API returned error:', response.status);
+        return null;
+      }
+
+      const result = await response.json();
+      return result.data || null;
+    } catch (error) {
+      console.error('Blockchain API error:', error);
+      return null;
+    }
   }
 };

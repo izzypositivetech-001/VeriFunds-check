@@ -30,6 +30,23 @@ export const useTransactionCheck = () => {
 
       if (apiResult.success) {
         setResult(apiResult.data);
+        
+        // Record to blockchain if verification successful
+        if (apiResult.data.status === 'successful' || apiResult.data.status === 'pending') {
+          try {
+            await api.recordBlockchain({
+              transactionId: validation.cleanId,
+              amount: apiResult.data.amount,
+              status: apiResult.data.status
+            });
+          } catch (blockchainErr) {
+            console.warn('Failed to record on blockchain:', blockchainErr);
+            // Don't fail the verification if blockchain recording fails
+          }
+        }
+        
+        // Fetch blockchain trail from backend
+        const blockchainResult = await api.getBlockchainData(validation.cleanId);
         if (blockchainResult && Array.isArray(blockchainResult)) {
           setBlockchainData(blockchainResult);
         }
