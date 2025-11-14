@@ -24,25 +24,8 @@ export const api = {
   },
 
   getBlockchainData: async (transactionId) => {
-    try {
-      const response = await fetch(`${BLOCKCHAIN_API}/transaction`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ transactionID: transactionId }),
-      });
-
-      if (!response.ok) {
-        console.warn('Blockchain API returned error:', response.status);
-        return null;
-      }
-
-      return await response.json();
-    } catch (error) {
-      console.error('Blockchain API error:', error);
-      return null;
-    }
+    // Blockchain feature temporarily disabled
+    return null;
   },
 
   healthCheck: async () => {
@@ -56,28 +39,8 @@ export const api = {
   },
 
   recordBlockchain: async (data) => {
-    try {
-      const response = await fetch(`${BASE_URL}/blockchain`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          transactionId: data.transactionId,
-          amount: data.amount,
-          status: data.status
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Blockchain recording failed with status: ${response.status}`);
-      }
-
-      return await response.json();
-    } catch (error) {
-      console.error('Blockchain recording error:', error);
-      throw error;
-    }
+    // Blockchain feature temporarily disabled
+    return null;
   },
 
   getBlockchainData: async (transactionId) => {

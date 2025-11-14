@@ -22,34 +22,11 @@ export const useTransactionCheck = () => {
     setLoading(true);
 
     try {
-      // Fetch from both APIs in parallel
-      const [apiResult, blockchainResult] = await Promise.all([
-        api.verifyTransaction(validation.cleanId),
-        api.getBlockchainData(validation.cleanId)
-      ]);
+      // Only verify transaction
+      const apiResult = await api.verifyTransaction(validation.cleanId);
 
       if (apiResult.success) {
         setResult(apiResult.data);
-        
-        // Record to blockchain if verification successful
-        if (apiResult.data.status === 'successful' || apiResult.data.status === 'pending') {
-          try {
-            await api.recordBlockchain({
-              transactionId: validation.cleanId,
-              amount: apiResult.data.amount,
-              status: apiResult.data.status
-            });
-          } catch (blockchainErr) {
-            console.warn('Failed to record on blockchain:', blockchainErr);
-            // Don't fail the verification if blockchain recording fails
-          }
-        }
-        
-        // Fetch blockchain trail from backend
-        const blockchainResult = await api.getBlockchainData(validation.cleanId);
-        if (blockchainResult && Array.isArray(blockchainResult)) {
-          setBlockchainData(blockchainResult);
-        }
       } else {
         setError(apiResult.message || 'Verification failed');
       }
